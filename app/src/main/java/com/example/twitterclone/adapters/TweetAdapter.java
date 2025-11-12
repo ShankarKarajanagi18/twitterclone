@@ -18,6 +18,7 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.twitterclone.R;
 import com.example.twitterclone.activities.FullScreenImageActivity;
 import com.example.twitterclone.activities.ProfileActivity;
+import com.example.twitterclone.activities.TweetDetailActivity;  // ✅ ADD THIS IMPORT
 import com.example.twitterclone.api.RetrofitClient;
 import com.example.twitterclone.models.Tweet;
 import com.example.twitterclone.utils.PrefsHelper;
@@ -165,6 +166,14 @@ public class TweetAdapter extends RecyclerView.Adapter<TweetAdapter.TweetViewHol
 
         holder.likeButton.setOnClickListener(v -> likeTweet(tweet, holder));
 
+        // ✅ ADD COMMENT BUTTON CLICK LISTENER
+        holder.commentButton.setOnClickListener(v -> {
+            Log.d(TAG, "Comment button clicked for tweet ID: " + tweet.getId());
+            Intent intent = new Intent(context, TweetDetailActivity.class);
+            intent.putExtra("tweet_id", tweet.getId());
+            context.startActivity(intent);
+        });
+
         if (tweet.getUser().getId() == prefsHelper.getUserId()) {
             holder.deleteButton.setVisibility(View.VISIBLE);
             holder.deleteButton.setOnClickListener(v -> deleteTweet(tweet, holder.getAdapterPosition()));
@@ -172,6 +181,7 @@ public class TweetAdapter extends RecyclerView.Adapter<TweetAdapter.TweetViewHol
             holder.deleteButton.setVisibility(View.GONE);
         }
     }
+
 
     // ✅ FIXED: Changed Callback<Void> to Callback<Map<String, String>>
     private void likeTweet(Tweet tweet, TweetViewHolder holder) {

@@ -78,7 +78,6 @@ public class TweetDetailActivity extends AppCompatActivity {
         commentInput = findViewById(R.id.commentInput);
         sendButton = findViewById(R.id.sendButton);
 
-        // ✅ FIXED: Changed constructor order to (Context, List)
         commentAdapter = new CommentAdapter(this, comments);
         commentsRecycler.setLayoutManager(new LinearLayoutManager(this));
         commentsRecycler.setAdapter(commentAdapter);
@@ -108,20 +107,15 @@ public class TweetDetailActivity extends AppCompatActivity {
         handleText.setText("@" + tweet.getUser().getUsername());
         contentText.setText(tweet.getContent());
 
-        // ✅ FIXED: Changed from getCreated_at() to getCreatedAt()
         timeText.setText(formatTimestamp(tweet.getCreatedAt()));
 
-        // Load profile image with dynamic URL
         loadProfileImage(tweet);
-
-        // Load tweet image with dynamic URL
         loadTweetImage(tweet);
     }
 
     private void loadProfileImage(Tweet tweet) {
         if (tweet.getUser() == null) return;
 
-        // ✅ FIXED: Changed from getProfile_image() to getProfileImage()
         String profileImageUrl = tweet.getUser().getProfileImage();
 
         if (profileImageUrl != null && !profileImageUrl.isEmpty()) {
@@ -134,8 +128,6 @@ public class TweetDetailActivity extends AppCompatActivity {
                 }
                 fullUrl = baseUrl + "/" + profileImageUrl;
             }
-
-            Log.d(TAG, "Loading profile image from: " + fullUrl);
 
             Glide.with(this)
                     .load(fullUrl)
@@ -150,7 +142,6 @@ public class TweetDetailActivity extends AppCompatActivity {
     }
 
     private void loadTweetImage(Tweet tweet) {
-        // ✅ FIXED: Changed from getImage_url() to getImageUrl()
         String imageUrl = tweet.getImageUrl();
 
         if (imageUrl != null && !imageUrl.isEmpty() && !imageUrl.equals("null")) {
@@ -163,8 +154,6 @@ public class TweetDetailActivity extends AppCompatActivity {
                 }
                 fullUrl = baseUrl + "/" + imageUrl;
             }
-
-            Log.d(TAG, "Loading tweet image from: " + fullUrl);
 
             tweetImage.setVisibility(android.view.View.VISIBLE);
             Glide.with(this)
@@ -181,7 +170,6 @@ public class TweetDetailActivity extends AppCompatActivity {
     private String formatTimestamp(String timestamp) {
         if (timestamp == null) return "";
         try {
-            // Format: "2024-11-12T14:30:00" -> "2024-11-12 14:30"
             return timestamp.replace("T", " ").substring(0, 16);
         } catch (Exception e) {
             Log.e(TAG, "Error formatting timestamp: " + e.getMessage());
