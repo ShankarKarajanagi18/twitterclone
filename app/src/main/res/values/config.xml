@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Change this IP based on your setup -->
+    <!-- For emulator: http://10.0.2.2:5000/ -->
+    <!-- For real device on same WiFi: http://YOUR_PC_IP:5000/ -->
+    <string name="api_base_url">http://192.168.1.16:5000/</string>
+</resources>

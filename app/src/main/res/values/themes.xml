@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.TwitterClone" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#1DA1F2</item>
+        <item name="colorPrimaryDark">#1A91DA</item>
+        <item name="colorAccent">#1DA1F2</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>
